@@ -1,0 +1,17 @@
+[package]
+name = "tfhe-ecdsa-rs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tfhe = { version = "1.5.3", features = ["integer", "boolean", "shortint", "nightly-avx512"] }
+rand = "0.8"
+hex = "0.4"
+
+[features]
+gpu = ["tfhe/gpu"]
+fast-debug = []
+default = ["gpu"]
+
+[dev-dependencies]
+k256 = { version = "0.13", features = ["arithmetic"] }
